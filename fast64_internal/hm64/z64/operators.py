@@ -61,7 +61,7 @@ def apply_dl_jumper(export_data: str, obj: bpy.types.Object) -> str:
         return export_data
 
     jump_path = build_dl_jumper_path(obj)
-    replacement = f'\t<JumpToDisplaylist Path="{jump_path}"/>'
+    replacement = f'\t<JumpToDisplayList Path="{jump_path}"/>'
     for target in ("\t<EndDisplayList/>", "<EndDisplayList/>"):
         if target in export_data:
             return export_data[::-1].replace(target[::-1], replacement[::-1], 1)[::-1]
